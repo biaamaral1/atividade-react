@@ -1,18 +1,28 @@
-type AlunoCardProps = {
-    nome: string,
-    idade: number,
-    curso: string
+import './AlunoCard.css'; 
+
+
+interface AlunoProps {
+    dados: {
+        id?: number;
+        nome: string;
+        idade: number;
+        curso: string
+    };
 }
 
-export function AlunoCard({ nome, idade, curso }: AlunoCardProps) {
-    return(
-        <section> {/*Fragmento*/}
-           <h2>{nome}</h2>
-           <p>Idade: {idade}</p>
-           <p>Curso: {curso}</p>
-        </section>
+const AlunoCard = ({ dados }: AlunoProps) => {
+    return (
+        <div className="aluno-card">
+            <h3>Nome: {dados.nome}</h3> {/* Exibe o nome  */}
+
+            {/* Itens do Desafio Extra */}
+            <p>Idade: {dados.idade}</p>
+            <p>Curso: {dados.curso}</p>
+        </div>
     );
-}
+};
+
+export default AlunoCard;
 
 
 
